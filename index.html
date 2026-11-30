@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efeee5">
+  <title>Snake · Pocket Arcade</title>
+  <link rel="icon" href="assets/gamepad.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/console.css">
+  <link rel="stylesheet" href="css/display.css">
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/display.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/controls.js"></script>
+  <script defer src="js/game.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><img src="assets/gamepad.png" width="44" height="32" alt=""><span>Pocket Arcade<span class="brand-dot" aria-hidden="true">.</span></span></div>
+      <button class="sound-switch" id="sound-switch" type="button" aria-label="Sonido" aria-pressed="true">
+        <img id="sound-icon" src="assets/sound.png" width="18" height="18" alt="">
+        <span id="sound-label">Sonido activado</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div class="play-area">
+      <section class="console" aria-label="Consola portátil de Snake">
+        <i class="screw screw-tl" aria-hidden="true"></i>
+        <i class="screw screw-tr" aria-hidden="true"></i>
+        <i class="screw screw-bl" aria-hidden="true"></i>
+        <i class="screw screw-br" aria-hidden="true"></i>
+        <div class="power"><i></i>POWER</div>
+        <div class="model" aria-hidden="true">PA–01</div>
+        <div class="direction-group">
+          <div class="dpad" role="group" aria-label="Dirección">
+            <span class="pad-shape" aria-hidden="true"></span>
+            <button class="direction up" type="button" data-dir="up" aria-label="Arriba"></button>
+            <button class="direction left" type="button" data-dir="left" aria-label="Izquierda"></button>
+            <button class="direction right" type="button" data-dir="right" aria-label="Derecha"></button>
+            <button class="direction down" type="button" data-dir="down" aria-label="Abajo"></button>
+          </div>
+          <span class="hardware-label">DIRECCIÓN</span>
+        </div>
+
+        <div class="bezel">
+          <div class="lcd" id="lcd">
+            <div class="scorebar">
+              <div class="counter"><img src="assets/apple.png" width="18" height="18" alt=""><span>Puntos</span><strong id="score">000</strong></div>
+              <div class="counter"><img src="assets/trophy.png" width="18" height="18" alt=""><span>Récord</span><strong id="record">000</strong></div>
+            </div>
+            <div class="playfield" id="playfield">
+              <canvas id="board" width="600" height="320" aria-label="Tablero de Snake"></canvas>
+              <div class="overlay" id="overlay">
+                <canvas class="mascot" id="mascot" width="132" height="40" aria-hidden="true"></canvas>
+                <h1 id="screen-title">SNAKE</h1>
+                <p id="screen-message">Come manzanas y evita chocar.</p>
+                <button id="screen-action" class="screen-action" type="button"><i aria-hidden="true"></i><span>Jugar</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="display-mark" aria-hidden="true"><i></i>DOT MATRIX LCD<i></i></div>
+        </div>
+
+        <div class="actions">
+          <div class="action-shell action-b">
+            <button class="round-key" id="reset" type="button" aria-label="Reiniciar partida">B</button>
+            <span class="hardware-label">REINICIAR</span>
+          </div>
+          <div class="action-shell action-a">
+            <button class="round-key" id="primary" type="button" aria-label="Jugar">A</button>
+            <span class="hardware-label">JUGAR / PAUSA</span>
+          </div>
+        </div>
+        <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <section class="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title"><img src="assets/keys.png" width="19" height="15" alt="">Controles</h2>
+        <div class="key-guide">
+          <div class="key-item"><span class="arrow-keys" aria-label="Teclas de dirección"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span><span>Mover</span></div>
+          <div class="key-item"><kbd>Espacio</kbd><span>Jugar / Pausa</span></div>
+          <div class="key-item"><kbd>R</kbd><span>Reiniciar</span></div>
+        </div>
+        <p class="touch-guide">Usá la cruceta o deslizá el dedo para moverte.</p>
+      </section>
+    </div>
+    <p class="sr-only" id="announcement" role="status"></p>
+  </main>
+</body>
+</html>
